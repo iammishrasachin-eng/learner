@@ -29,6 +29,12 @@ namespace weatherapi.Controllers
             })
             .ToArray();
         }
+
+        [HttpGet(Name = "getname")]
+        public string GetName()
+        {
+            return "Sachin Mishra";
+        }
     }
 
 
