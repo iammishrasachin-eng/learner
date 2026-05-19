@@ -20,6 +20,11 @@ pipeline {
                 bat 'dotnet test'
             }
         }
+         stage('Publish') {
+            steps {
+                bat 'dotnet publish -c Release -o publish'
+            }
+        }
         stage('Deploy') {
             steps {
         bat 'xcopy /E /Y publish C:\\inetpub\\weatherapi'
