@@ -20,5 +20,10 @@ pipeline {
                 bat 'dotnet test'
             }
         }
+        stage('Deploy') {
+            steps {
+        bat 'xcopy /E /Y publish C:\\inetpub\\weatherapi'
+    }
+}
     }
 }
