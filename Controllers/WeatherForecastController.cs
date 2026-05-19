@@ -30,17 +30,7 @@ namespace weatherapi.Controllers
             .ToArray();
         }
 
-        [HttpGet(Name = "getname")]
-        public string GetName()
-        {
-            return "Sachin Mishra";
-        }
-
-        [HttpGet(Name = "getdesigname")]
-        public string GetDName()
-        {
-            return "Software Developer";
-        }
+               
     }
 
 
