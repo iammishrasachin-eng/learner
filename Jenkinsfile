@@ -5,9 +5,11 @@ pipeline {
 
         stage('Clone') {
             steps {
-                git branch: 'Branch1',
-                credentialsId:'bitbucket-cred'
-                url: 'https://bitbucket.org/iammishrasachin_workspace/weatherapi.git'
+                 git(
+                    branch: 'Branch1',
+                    credentialsId: 'bitbucket-token',
+                    url: 'https://bitbucket.org/iammishrasachin_workspace/weatherapi.git'
+                )
             }
         }
 
