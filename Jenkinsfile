@@ -5,7 +5,7 @@ pipeline {
 
         stage('Clone') {
             steps {
-                git branch: 'branch1',
+                git branch: 'Branch1',
                 credentialsId:'bitbucket-cred'
                 url: 'https://bitbucket.org/iammishrasachin_workspace/weatherapi.git'
             }
