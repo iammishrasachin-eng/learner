@@ -27,7 +27,14 @@ pipeline {
         }
         stage('Deploy') {
             steps {
-        bat 'xcopy /E /Y publish C:\\inetpub\\weatherapi'
+                // Stop IIS
+                bat 'iisreset /stop'
+
+                // Copy published files
+                bat 'xcopy /E /Y /I publish C:\\inetpub\\weatherapi\\'
+
+                // Start IIS
+                bat 'iisreset /start'
     }
 }
     }
