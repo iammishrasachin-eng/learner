@@ -35,7 +35,11 @@ namespace weatherapi.Controllers
         {
             return "sachin Mishra";
         }
-
+        [HttpGet("GetMydesignation")]
+        public string GetDName()
+        {
+            return "Software Engineer";
+        }
 
     }
 
