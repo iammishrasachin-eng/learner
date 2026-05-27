@@ -53,7 +53,7 @@ pipelines:
             # =========================
             - echo "Restarting IIS App Pool..."
 
-            - ssh -o StrictHostKeyChecking=no Administrator@4.213.115.188 "powershell -Command \"Import-Module WebAdministration; Restart-WebAppPool -Name 'weatherapi'\""
+            - ssh -o StrictHostKeyChecking=no sachinmishra10m@4.213.115.188 "powershell -Command \"Import-Module WebAdministration; Restart-WebAppPool -Name 'weatherapi'\""
 
 definitions:
   caches:
