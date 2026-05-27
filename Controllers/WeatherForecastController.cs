@@ -33,12 +33,12 @@ namespace weatherapi.Controllers
         [HttpGet("GetMyName")]
         public string GetName()
         {
-            return "sachin Mishra test";
+            return "sachin Mishra";
         }
         [HttpGet("GetMydesignation")]
         public string GetDName()
         {
-            return "Software Engineer";
+            return "Software Engineer Test";
         }
 
     }
