@@ -8,7 +8,7 @@ namespace weatherapi.Controllers
     {
         private static readonly string[] Summaries = new[]
         {
-            "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot","sachin", "Sweltering", "Scorching"
+            "Freezing","Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot","sachin", "Sweltering", "Scorching"
         };
 
         private readonly ILogger<WeatherForecastController> _logger;
