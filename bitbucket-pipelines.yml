@@ -1,0 +1,60 @@
+﻿image: mcr.microsoft.com/dotnet/sdk:8.0
+
+pipelines:
+  branches:
+    Branch1:
+
+      - step:
+          name: Build Test Publish Deploy
+
+          caches:
+            - dotnetcore
+
+          script:
+
+            # =========================
+            # Restore
+            # =========================
+            - echo "Restoring packages..."
+            - dotnet restore
+
+            # =========================
+            # Build
+            # =========================
+            - echo "Building project..."
+            - dotnet build --configuration Release --no-restore
+
+            # =========================
+            # Test
+            # =========================
+            - echo "Running tests..."
+            - dotnet test --no-build --verbosity normal
+
+            # =========================
+            # Publish
+            # =========================
+            - echo "Publishing application..."
+            - dotnet publish weatherapi.csproj -c Release -o publish
+
+            # =========================
+            # Install SSH Client
+            # =========================
+            - apt-get update && apt-get install -y openssh-client sshpass
+
+            # =========================
+            # Copy Published Files to Windows VM
+            # =========================
+            - echo "Copying files to VM..."
+
+            - scp -r -o StrictHostKeyChecking=no ./publish/* sachinmishra10m@4.213.115.188:3389:/c:/inetpub/wwwroot/weatherapi1/
+
+            # =========================
+            # Restart IIS App Pool
+            # =========================
+            - echo "Restarting IIS App Pool..."
+
+            - ssh -o StrictHostKeyChecking=no Administrator@YOUR_SERVER_IP "powershell -Command \"Import-Module WebAdministration; Restart-WebAppPool -Name 'weatherapi'\""
+
+definitions:
+  caches:
+    dotnetcore: ~/.nuget/packages
