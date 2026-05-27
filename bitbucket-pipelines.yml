@@ -46,7 +46,7 @@ pipelines:
             # =========================
             - echo "Copying files to VM..."
 
-            - scp -r -o StrictHostKeyChecking=no ./publish/* sachinmishra10m@4.213.115.188:3389:/c:/inetpub/wwwroot/weatherapi1/
+            - scp -r -o StrictHostKeyChecking=no ./publish/* sachinmishra10m@4.213.115.188:3389:/c:/inetpub/weatherapi1/ 
 
             # =========================
             # Restart IIS App Pool
