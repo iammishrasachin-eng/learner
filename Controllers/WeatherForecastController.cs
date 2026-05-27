@@ -38,7 +38,7 @@ namespace weatherapi.Controllers
         [HttpGet("GetMydesignation")]
         public string GetDName()
         {
-            return "Software Engineer";
+            return "Software Engineer Test";
         }
 
     }
