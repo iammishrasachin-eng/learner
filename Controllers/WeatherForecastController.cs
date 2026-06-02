@@ -26,6 +26,7 @@ namespace weatherapi.Controllers
                 Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
                 TemperatureC = Random.Shared.Next(-20, 55),
                 Summary = Summaries[Random.Shared.Next(Summaries.Length)]
+
             })
             .ToArray();
         }
@@ -38,7 +39,7 @@ namespace weatherapi.Controllers
         [HttpGet("GetMydesignation")]
         public string GetDName()
         {
-            return "Software Engineer Testing 124";
+            return "Software Engineer";
         }
 
     }
